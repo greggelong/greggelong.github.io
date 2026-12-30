@@ -1,1102 +1,581 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="keywords" content="Gregory Kreisman, Greg Kreisman, Gregory Kent Kreisman" />
-        <link rel="apple-touch-icon" sizes="180x180" href="https://greggelong.github.io/gfavicon/favicon/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="https://greggelong.github.io/gfavicon/favicon/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="https://greggelong.github.io/gfavicon/favicon/favicon-16x16.png">
-        <link rel="manifest" href="https://greggelong.github.io/gfavicon/favicon/site.webmanifest">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="Gregory Kreisman, Greg Kreisman, Gregory Kent Kreisman, creative coding, generative art, physical computing">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://greggelong.github.io/gfavicon/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://greggelong.github.io/gfavicon/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://greggelong.github.io/gfavicon/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://greggelong.github.io/gfavicon/favicon/site.webmanifest">
+  <title>Greg Kreisman</title>
+  <style type="text/css">
+    :root {
+      --bg: #ffefc3;
+      --fg: #1a1a1a;
+      --accent: #0000ee;
+      --border: #1a1a1a;
+      --muted: #5c5340;
+    }
 
-	<title>Greg Kreisman</title>
-  <style type+"text/css">
-      body {
-        background-color: #ffefc3;
-        margin: 5%;
-        font-family: monospace;
-         
-      }
+    * {
+      box-sizing: border-box;
+    }
 
-    </style>
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      padding: 4% 5%;
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.5;
+      max-width: 1100px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      margin: 0 0 0.5rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0 0 1rem 0;
+    }
+
+    .portrait-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      padding: 0.75rem 0;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+    }
+
+    pre.portrait {
+      margin: 0;
+      font-size: clamp(5px, 1.05vw, 11px);
+      line-height: 1.15;
+      letter-spacing: 0;
+      white-space: pre;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      background-color: var(--fg);
+      color: var(--bg);
+      text-decoration: none;
+    }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      background-color: var(--bg);
+      padding: 0.75rem 0;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1.5rem;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .controls input[type="text"] {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.6rem;
+      background: #fff8e3;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      min-width: 210px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.65rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .count-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    section.category {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.25rem;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: 0.04em;
+    }
+
+    ul.link-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul.link-list li {
+      padding: 0.35rem 0;
+      border-bottom: 1px dotted #c7b892;
+      font-size: 0.98rem;
+    }
+
+    ul.link-list li.hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 2px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-	<h1>
-		Greg Kreisman
-		入乡随俗  上善若水
-		</h1>
-		
-			<pre>                                  
-								 一一                      
-							   水水水水水乡上一                  
-						  上水俗俗俗若俗俗俗若若俗若上一                
-						 一乡水俗随俗随随随随俗俗俗若若若乡               
-					   上水俗俗俗俗随随随随随随随随俗俗若若水水              
-					 上若俗俗俗俗俗俗俗随随随随随随随俗俗俗俗俗若水             
-					若若俗俗俗俗俗俗俗俗随随随随随随随若俗俗俗俗俗若乡            
-				   上若若俗随俗俗俗俗俗随随俗俗随随俗俗随随若俗俗俗若若水           
-				   俗俗俗俗俗俗俗俗俗随随随俗随随随随随俗随俗若随俗若若若上          
-				  一若俗俗俗俗俗俗若俗俗俗随随随俗随随俗俗随随俗俗俗俗若俗若          
-				  若俗随俗俗俗俗若随俗俗俗随随俗随随随俗若随随俗俗俗俗若俗俗水         
-				  俗俗随随随随俗俗俗随俗俗俗俗随俗随俗若俗俗俗俗俗随俗俗俗俗俗乡        
-				  俗随随随随随俗俗俗俗俗俗俗若俗俗若水水水若俗若若俗俗俗俗俗俗若        
-				  俗随随随随随随俗若若若若俗若若若乡乡乡乡若俗水水若俗随俗若俗俗        
-				  若随随随随随若若若乡水俗水水若水上上上乡水乡水乡若俗俗随俗俗俗        
-				  若随随若水水水乡乡水水水乡乡乡若上上上乡上上水水若俗俗随若 乡        
-				  入水俗水水乡上上乡上乡若上乡上水入入上入上上乡乡乡若俗俗俗          
-				   水若俗水上上上上乡上水上上入乡入上上入入上上上上水若俗若          
-				   水水若上上上上上上入水上入上入入入入入入上上上上水若若水          
-				  一上水乡上上上上入入入入入入入入入入入入入入上上上上若水乡          
-				  入上若乡上上入入入入入入入入入入入入入入上上上上上上若若入乡         
-				  水入水上上上乡乡乡上上入入入入上上入上乡水水水乡上上若水入水         
-				  乡入水上上乡乡乡乡若若水水上入上水若若若乡上乡水上上乡水一上         
-				  入入乡上上上乡俗俗随乡若水上入入乡水上若若若若乡上上上乡上上         
-				  入上乡上入上上上入上上入上上入上上入上上上入上上上上上上乡上入        
-				  入入上上入入入上上乡上上上上入上上上上乡上上入入入上上上入上入        
-				  入入入上上入入入入入入上上上入上上上入入入入入入入上上入入入入        
-				  入入入上上入入入入入入上上上入上上上入入入入入入入上上入上入入        
-				  一入上上上上入入入入入上上上入入上乡入入入入入上上上上上入入入        
-				  入入上上上上入入入入入乡上入入上上上乡入入入入入上上上上入入         
-				   入入上上上入入入入上上上入一入上上上上入入入入上上上上入入         
-					入上上上入入入入上上若上上上乡乡上上入入入入上上上上           
-					上上上上上入入入入上乡乡乡乡上上上上入入入上上上上上           
-					入上上上上入入入上上上入上入入上上上上入上上乡上上上           
-					 上上上上上上入上上上入上入入上上上上上上乡乡上上上           
-					 上上上上上上上乡乡乡乡上上水若水水上上上上乡上上入           
-					 一上上上上上上上上入入入入上上上上上上上乡上上上            
-					  上上上上上上入入上上上上上上上入上上上乡乡乡上            
-					   乡乡上上上上上入上上上上上入上上上乡乡乡乡俗一           
-					 若若乡乡上上上上上入入入入入入上上上乡乡乡乡乡随乡           
-					若若随上乡乡上上上入入入入入入入上上乡乡乡乡乡乡随随若一         
-				  乡入若上水上乡乡乡上上上入入入入入入上上乡水乡水乡乡随善随上一        
-				 一入上随上上上上乡水乡乡上上入上上入上上乡水水水乡乡上上上随随乡乡        
-			 乡上入上上若俗随水上上上乡乡水乡上上上上上上乡上水水乡乡乡上上上俗随若水上上      
-		   水水若上乡乡若俗俗俗乡乡上上上上乡水水若水若水水水水水水乡乡上上上上俗俗俗水水乡入水一入入 
-		入上水水水上上入上上上若随入若上上上上上乡乡乡水水水乡乡水水乡乡上上上上上俗俗俗入一乡水上入一上上
-		上上上入水水入一上乡入入俗一若上上上上上上乡乡水水水乡水乡乡乡乡上上上上上俗若若水一入乡水若水乡乡
-		入入水若俗入乡乡若水上上随入水上上上上上上乡乡水水水水乡乡乡乡上上上上上水俗水水乡水乡一入上若若俗
-		一一上乡乡上上水若乡上水若上乡俗上上上上上上乡乡乡水水乡乡上上上上上上上若俗入乡若若乡一一上水乡乡
-		入上水乡入上水乡上入乡乡乡水乡若上入上入入入上上上上上上入上上上上上上上若乡入若若水入上乡若水乡乡
-		入上若一一一入入一一一若水乡上水上入入入入入入入入上入入入入入入入入入上若水若乡乡上水乡水水若若若
-		入入水入一一入入一一一若若水乡水入上入入入入入入入入入入入入入入入入入上上乡上入水若善水乡上上若水
-		一入上俗乡乡水乡上乡水乡若水若若乡乡上入入入入入入入入入入入入入入入入乡入乡上水上善善水上入乡水若
-		一一上上乡上若随随随乡上乡一一乡若俗水乡入入入入入入入入入入入入入入随入上入水俗善善随俗水乡俗水乡
-		一上水水水上一上水水若乡一一水水上若乡乡随水入入上入入入入入入入随随一上入入若水若随随俗若入乡乡上
-		入乡若水若入上水俗俗俗水上上若水水上乡乡随随随随随俗水水随随随善随一入一一水若乡水水乡上入入上乡水
-		入水若若俗上上若若若俗乡乡乡若随随乡乡入水随随随随随随随随随随随随乡一入乡乡乡乡俗俗水乡上上水若若
-		一上乡乡水一一上水若俗乡乡乡若俗俗随俗水水随随随随随随随随随随随乡入上水水水乡水俗俗若上入上乡若若
-		一上上乡水一一上上乡乡一一入水若若水水随若若水随随随随随随随随水入上若若随水水若俗俗若上上上乡水水
-		入乡水水乡入入水水水水入入一乡乡若乡入若俗俗乡水随随随随随随随入若若俗俗俗上上乡若水上一一一上乡乡
-		入上若若上入入水若水若上入上乡乡乡上上水俗水若乡俗随随随随随入一水水若若水上入乡乡乡上一一一上乡乡
-		入乡若若上入入水若若若入入入水俗俗水上上俗若若上乡随随随随随入水上水若俗若上上水水水水入入入乡若若
-		
-			</pre>
-		
-	 
-	 
-	
-	<h1>Generative and New Media Art</h1>
-<h1>
-	Interactive and generative art, Art Worker
-</h1>
-<br>
 
-<h1>
-	Chat with<a href="https://greggelong.github.io/aiGregChat" target="_blank"> an AI version of myself as an Art Worker.</a>
-   </h1>
-	
-	<h1>
-	Contact me at <a href="mailto: gkreisman@gmail.com"> gkreisman@gmail.com</a>
-	</h1>
-
-	<h1>
-	      check out code<a href="https://github.com/greggelong" target="_blank"> git-hub profile</a>
-	      </h1>
-	<h1>
-	      check out <a href="https://www.instagram.com/gregkreisman/" target="_blank"> my Instagram</a>
-	      </h1>
-	<h1>
-	      check out <a href="https://greggelong.github.io/workers" target="_blank"> Art Workers Site</a>
-	      </h1>
-
-		  <h1>
-			check out <a href="https://greggelong.github.io/genuary2025" target="_blank"> GENUARY 2025</a>
-			</h1>
-
-
-		  <h1>
-			check out <a href="https://greggelong.github.io/aiBoss" target="_blank"> Art Workers AI Boss</a>
-			</h1>
-
-         <h1>
-			Get your offical <a href="https://greggelong.github.io/jiehuoSegLev/" target="_blank"> Art Workers papers from your face! </a>
-			</h1>
-
-
-			<h1>
-  <a href="https://greggelong.github.io/jiehuo/" target="_blank">
-    Art Workers papers with background
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/fireBreathing/" target="_blank">
-    Hacked facial scanner: fire Breathing
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/socialCredit/" target="_blank">
-    Art worker Scan you face and get your social credit score
-  </a>
-</h1>
-
-
-
-<h1>
-  <a href="https://greggelong.github.io/awrecogFull/" target="_blank">
-    Find Art Workers — full-screen recognition system
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/awrecog/" target="_blank">
-    Find Art Workers — 640×480 recognition system
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/xingWenTu/" target="_blank">
-    See your labor written in the stars — 640×480
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/xingWenTuFull/" target="_blank">
-    See your labor written in the stars — full screen
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/workerFaceMask/" target="_blank">
-    Lose your identity — become one with the Art Workers
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/emoComp" target="_blank">emoComp: Explore toxic emotional relationship with AI, best on computer in Chrome</a>
-
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/emoPhotoBooth" target="_blank">emoPhotoBooth: to collect data for emoComp</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/emoWork" target="_blank">emoWork:  coding workshop </a>
-
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/emotionInvade" target="_blank">emotionInvade: play Space Invaders with your emotions
-  </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/emotionD" target="_blank">emotionD: ai boss reads your emotions</a>
-</h1>
-
-<!-- NEW GITHUB PAGES SITES (most recent first, no duplicates from existing page) -->
-
-
-
-<h1>
-  <a href="https://greggelong.github.io/hairFall" target="_blank">hairFall: minimalist hair falling</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/didPaizi" target="_blank">didPaizi: interactive art workers work sign/a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/newDiDi" target="_blank">newDiDi: new version of the DiDi app</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/notAllThereE" target="_blank">notAllThereE: person segmentation glitch -rear camera</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/notAllThere" target="_blank">notAllThere: person segmentation glitch -front camera</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/pinkSnakeDry" target="_blank">pinkSnakeDry-  a collaboration with RedJade Yuan</a>
-</h1>
-
-
-
-
-
-<h1>
-  <a href="https://greggelong.github.io/webCamSlice" target="_blank">webCamSlice: No AI just slices and shuffles webcam</a>
-
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/eyeNotAi" target="_blank">eyeNotA: a compound ey from the webcam, No AI just webcam</a>
-</h1>
-
-
-<h1>
-  <a href="https://greggelong.github.io/synthand" target="_blank">synthand: hand position pipeline and simple synthesizer </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/aquaticSearch" target="_blank">aquaticSearch, a retro game that never was</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/lissaWave" target="_blank">lissaWave: some waves for an art project</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/retroBBS" target="_blank">retroBBS old style bbs with no back end, using supbase servis</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/artwave" target="_blank">artwave:  some waves for an art project</a>
-</h1>
-
-
-<h1>
-  <a href="https://greggelong.github.io/artWorkerLand" target="_blank">artWorkerLand: explore an artworker 3d virtual world </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/artWorkerVR" target="_blank">artWorkerVR: explore an artworker 3d virtual world with VR headset like google cardboard</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/earthday" target="_blank">earthday: webcam see your world as a sphere </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/glitchCa" target="_blank">glitchCa: glitching webcam cellular automata </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/chengzi" target="_blank">chengzi:  a mirror in oranges</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/breatheOnPrime" target="_blank">breatheOnPrime: breath only on a prime number webcam</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/cfolkm" target="_blank">cfolkm: mirror with traditional folk items</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/collatzNeighbors" target="_blank">collatzNeighbors</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/folkCam" target="_blank">folkCam: bless this mess! webcam needle-point</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/collatz3d" target="_blank">collatz3d collatz game in 3d</a>
-</h1>
-
-
-
-
-<h1>
-  <a href="https://greggelong.github.io/obdee" target="_blank">obdee object detection in the browser</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/piPoet" target="_blank">piPoet: sketch for pi day</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/sandimg" target="_blank">sandimg: poring salt on a wound, exploring body concepts with Redjade Yuan</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/crackAlgo" target="_blank">crackAlgo </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/primalVisionSM" target="_blank">primalVisionSM: edge detection, exploration of early computer vision</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/primalVisionSobel" target="_blank">primalVisionSobel: edge detection, exploration of early computer vision</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/laserTalk" target="_blank">laserTalk: web version of a talk on ArtWorkers and AI</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/aiBossChat" target="_blank">aiBossChat: chat with the AI boss pollinations Ai</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/cosmicRay" target="_blank">cosmicRay: cosmic rays detector visualization</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/evolveMachine" target="_blank">evolveMachine: evolutionary algorithm and microscope webcam</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/genuary2026" target="_blank">genuary2026</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/workerTextMirror" target="_blank">workerTextMirror</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/pascalTree" target="_blank">pascalTree</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/gemCodeNoseMouth" target="_blank">gemCodeNoseMouth: draw with your nose and mouth</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/cosmicRayPhone" target="_blank">cosmicRayPhone: phone version of cosmic ray to be used on airplanes </a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/duoyun798" target="_blank">duoyun798</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/greggelong.github.io" target="_blank">greggelong.github.io</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/artworkerEvolve16" target="_blank">artworkerEvolve16</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/jiehuoSegLev" target="_blank">jiehuoSegLev</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/jiehuo" target="_blank">jiehuo</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/jiehuoSeg" target="_blank">jiehuoSeg</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/notDouBao" target="_blank">notDouBao</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/laobanMeeting" target="_blank">laobanMeeting</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/genLandChiDay30" target="_blank">genLandChiDay30</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/polarConstellationCam" target="_blank">polarConstellationCam</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/AiBossVision" target="_blank">AiBossVision</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/awBag" target="_blank">awBag</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/newHanzi2" target="_blank">newHanzi2</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/randfence" target="_blank">randfence</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/randomGridBox" target="_blank">randomGridBox</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/slowEye" target="_blank">slowEye</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/primalVisionFront" target="_blank">primalVisionFront</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/heart3d" target="_blank">heart3d</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/heart520" target="_blank">heart520</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/artWorkerBoat" target="_blank">artWorkerBoat</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/telescopeView" target="_blank">telescopeView</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/logMap25" target="_blank">logMap25</a>
-</h1>
-
-<h1>
-  <a href="https://greggelong.github.io/lanting" target="_blank">lanting</a>
-</h1>
-
-<!-- EXISTING LINKS (keep all your original content below) -->
-
-
-
-<h1>
-    Visualization of algorithmically controlled <a href="https://greggelong.github.io/gridDraw/" target="_blank">mark-making on grid, with rules for workers to recreate</a>
-</h1>
-
-	<h1>
-    Visualization of Art Worker <a href="https://greggelong.github.io/artworkerEvolve16/" target="_blank">evolutionary algorithm</a>
-</h1>
-<h1>
-    Art workers set phrase <a href="https://greggelong.github.io/awHanzi/" target="_blank">image generation gallery</a>
-</h1>
-
-<h1>
-    Art workers set phrase <a href="https://greggelong.github.io/newHanzi/" target="_blank">image generation tool</a>
-</h1>
-
-<h1>
-    Art worker progressive <a href="https://greggelong.github.io/gridCam16/" target="_blank">grid swapping camera</a>
-</h1>
-
-<h1>
-    Blue barriers creating a <a href="https://greggelong.github.io/fence10print/" target="_blank">generative maze referencing 10PRINT</a>
-</h1>
-
-<h1>
-    Generative arrangement of <a href="https://greggelong.github.io/aw2dgrid/" target="_blank">building items on a grid</a>
-</h1>
-
-<h1>
-    Mirror with <a href="https://greggelong.github.io/objMirror/" target="_blank">building items</a>
-</h1>
-<h1>
-    Arrangement of <a href="https://greggelong.github.io/aw2dgridworker/" target="_blank">silhouette workers on grid</a>
-</h1>
-
-<h1>
-    Recursive fractal <a href="https://greggelong.github.io/artWorkerMatrix/" target="_blank">matrix of art worker blocks</a>
-</h1>
-
-			<h1>
-    Watch Worker, Artist, and AI <a href="https://greggelong.github.io/workerArtistAi/" target="_blank">chase each other in endless cycles</a>
-</h1>
-
-
-
-		
-	<h1>
-	      check out <a href="https://greggelong.github.io/urbanAlternate" target="_blank"> Bricks, an code and performance, exploration of public works within an alternate reality</a>
-	      </h1>
-	 <h1>
-			interact with  <a href="https://greggelong.github.io/chladni3d" target="_blank"> sound and cymatics with Chladni equation</a>
-			</h1>
-  
-	<h1>
-		Get a fortune  <a href="https://greggelong.github.io/dongnan" target="_blank"> from the Art Workers' AI fortune teller 东南西北 </a>
-			</h1>
-	<h1>
-		Find you place <a href="https://greggelong.github.io/sboat" target="_blank"> in your commute and the sunspot cycle with the underground boat</a>
-				</h1>
-
-		<h1>
-		Find you place <a href="https://greggelong.github.io/aiPoetWto" target="_blank"> Freedom Of Infromation Act, Cable about Poetic Work</a>
-				</h1>
-	
-<br>
-		
-<h1>
-    Arrangement of <a href="https://greggelong.github.io/aw2dgridworker/" target="_blank">silhouette workers on grid</a>
-</h1>
-
-<h1>
-    Recursive fractal <a href="https://greggelong.github.io/artWorkerMatrix/" target="_blank">matrix of art worker blocks</a>
-</h1>
-
-<h1>
-    Visualization of algorithmically controlled <a href="https://greggelong.github.io/gridDraw/" target="_blank">mark-making on grid, with rules for workers to recreate</a>
-</h1>
-
-
-		<h1>
-    See your labor as <a href="https://greggelong.github.io/xingWenTu/" target="_blank">constellations in the stars</a>
-</h1>
-
-
-<h1>
-    AI boss <a href="https://greggelong.github.io/laobanShenzhen/" target="_blank">bubble sort instructions</a>
-</h1>
-
-<h1>
-    AI boss 3D <a href="https://greggelong.github.io/awBubble/" target="_blank">bubble sort visualization</a>
-</h1>
-
-<h1>
-    AI Boss 3D <a href="https://greggelong.github.io/planGridBox/" target="_blank">grid placement visualization and plan</a>
-</h1>
-
-<h1>
-    A primal computer vision tool: <a href="https://greggelong.github.io/primalVision/" target="_blank">bright pixels and dark edges connected (mobile only)</a>
-</h1>
-
-<h1>
-    A time slowing camera generating <a href="https://greggelong.github.io/slowEyeB/" target="_blank">ghost-like images (mobile only)</a>
-</h1>
-
-    <h2>
-	      check out <a href="https://greggelong.github.io/hotel" target="_blank"> Gracie Art Hotel Residency</a>
-	      </h2>
-	
-	<h1>
-	      See mirrors<a href="https://greggelong.github.io/mirror/" target="_blank"> for mirror workshop</a>
-	      </h1>
-
-	<h1>
-			See tools<a href="https://greggelong.github.io/moel/" target="_blank"> for the Manual of Everyday Life</a>
-			</h1>
-	<h1>
-	      explore  <a href="https://greggelong.github.io/socialBabel" target="_blank"> the space of all social media posts, with "Socal Babel"</a>
-	      </h1>
-	
-	<h1>
-	      explore  <a href="https://greggelong.github.io/markovCharImage" target="_blank"> the space between several texts with generated images using Markov chain  N-gram analysis.</a>
-	      </h1>
-	<h1>
-	      Dance <a href="https://greggelong.github.io/noseDraw" target="_blank"> and draw with your nose, PoseNet detects your nose, inspired by CAFAM "Dance in the Musuem"</a>
-	      </h1>
-  	 <h1>
-	      Enjoy<a href="https://greggelong.github.io/cafaBoat" target="_blank"> an amimated watercolor seascape, inspired by CAFAM workshop on nautical painting (collaboration with Yuan RedJade and David Lane)</a>
-	      </h1>
-
-	 <h1>
-	      Explore<a href="https://greggelong.github.io/wolfMicro" target="_blank"> the low level substrate of biology and technology usually ignored in our everyday life, (an art piece for Gracie Hotel residency)</a>
-	      </h1>
-	
-	<h1>
-	      See <a href="/gallery_dark.html" target="_blank"> The Retro Terminal Gallery of Character set phrase images</a>
-	      </h1>
-      
-	<h1>
-	      Make <a href="https://greggelong.github.io/ham/" target="_blank"> your own image with Characters using webcam or phone camera</a>
-	      </h1>
-	
-	
-	<h1>
-	      Look into <a href="https://greggelong.github.io/chinese-character-mirror/" target="_blank"> The Chinese character mirror</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/landscape_qianziwen/" target="_blank"> Thousand Character Landscape</a>
-	      </h1>
-      
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/game-of-life-p5js/" target="_blank"> Conway's Game of Life, generate, pause, step forward or back</a>
-	      </h1>
-	
-        <h1>
-	      Interact with <a href="https://greggelong.github.io/gregOfLife/" target="_blank"> The GREG of Life, generate me, pause, step forward or back</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/philOfLife/" target="_blank"> The Philosophy of Life, you are a cell in the vast universe of cells</a>
-	      </h1>
-	
-	
-	
-	
-	<h1>
-	      Interact with <a href="https://editor.p5js.org/greggelong/present/lGYKtwJyx" target="_blank"> a speech about computers</a>
-	      </h1>
-	
-	
-	<h1>
-	      Play <a href="https://greggelong.github.io/p5-sketches-from-web-editor/beauty-invaders/" target="_blank"> Abstract invaders game</a>
-	      </h1>
-	<h1>
-	      Use <a href="https://greggelong.github.io/p5-sketches-from-web-editor/c64-sprite-editor/" target="_blank"> Commodore 64 sprite editor</a>
-	      </h1>
-	
-	<h1>
-	      Generate <a href="https://greggelong.github.io/diastic/" target="_blank"> a poem from Kafka's Metamorphosis</a>
-	      </h1>
-	
-	<h1>
-	      Use <a href="https://greggelong.github.io/wordScramble/" target="_blank"> The word and text scrambler</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/p5-sketches-from-web-editor/pascal-triangle-festive/" target="_blank"> A festive Pascal's Triangle</a>
-	      </h1>
-	
-	<h1>
-	      Play <a href="https://editor.p5js.org/greggelong/present/Nf6B6yU5v" target="_blank"> Paddle and Shuttlecock</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://editor.p5js.org/greggelong/present/Dz1N6pBMA" target="_blank"> Modular multiplication OOP</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/p5-sketches-from-web-editor/lissajous-curve/" target="_blank"> a lissajou curve using sliders</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://editor.p5js.org/greggelong/present/BEVgnNq6" target="_blank"> an L-Systems fractal plant generator</a>
-	      </h1>
-	
-	<h1>
-	      Study with <a href="https://editor.p5js.org/greggelong/present/vIR2PPr_Q" target="_blank"> HSK Chinese vocabulary and Seal script</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/game-of-life-python-cpp-c64/" target="_blank"> Game of Life code: Python, c++, c64BASIC</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/hanzi-tree/" target="_blank"> a fractal tree of seal script characters</a>
-	      </h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/mandelbrot-maps-julia/" target="_blank"> the Mandelbrot set as a map for Julia sets</a>
-		</h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/mandelbrot-explore/" target="_blank"> the Mandelbrot set. Zoom in 13 levels</a>
-		</h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/wolfram_CA_input/" target="_blank"> Wolfram cellular automata. Enter rule number 0 - 255</a>
-		</h1>
-	
-	 <h1>
-	      Collide <a href="https://greggelong.github.io/CA-collider/" target="_blank"> Wolfram cellular automata. It computes different rules on odd and even generations. The first rule's pixels are yellow the second rule's are red. Enter rule number 0 - 255</a>
-		</h1>
-	
-	 <h1>
-	      Interact <a href="https://greggelong.github.io/wolfp52022/" target="_blank"> with a chunky Wolfram cellular automata rule 90, that looks like a an Eastern European folk patern</a>
-		</h1>
-
-         
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/pythagorean-trees/" target="_blank"> code to visualize pythagrean-trees in recursive and non recursive ways</a>
-		</h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/vehicles/" target="_blank">autonomous agents reacting to their environment according to rules and steering forces.</a>
-		</h1>
-	<h1>
-	      Explore <a href="https://greggelong.github.io/circle_illusion/" target="_blank"> the circle illusion with trig functions</a>
-		</h1>
-	
-	<h1>
-	      Explore <a href="https://greggelong.github.io/collatzCA/" target="_blank"> a cellular automaton that is also a map of the Collatz conjecture</a>
-		</h1>
-	
-	<h1>
-	      Explore <a href="https://greggelong.github.io/binaryMapping/" target="_blank"> binary mapping to create recursive like images</a>
-		</h1>
-	
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/marching-squares/" target="_blank"> marching squares in a Perlin noise field. Featured as a community contribution on The Coding Train </a>
-		</h1>
-	
-	
-	<h1>
-	      Play a <a href="https://greggelong.github.io/looklove_c64/" target="_blank"> new Commodore 64, Look Love, get all the hearts. </a>
-		</h1>
-	
-	<h1>
-	      Interact with <a href="https://greggelong.github.io/dancing-lines/" target="_blank"> some visualizations of dancing lines with sin() cos() and Perlin noise, inspired by the work of John Whitney </a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/chaos-game/" target="_blank"> the Chaos Game </a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/10print-prime/" target="_blank"> 10 PRINT with prime numbers </a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/context-free-grammar/" target="_blank"> context free grammar of Cuko the dog</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/L-systems/" target="_blank"> some more L-Systems </a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/modular-mult/" target="_blank"> a simple visualization of modular multiplication</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/euler9/" target="_blank"> an animated visualization of pythagorean triples, Project Euler 9</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/primeSpiral/" target="_blank"> an animated visualization of a spiral of prime numbers</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/lattice-paths" target="_blank"> an animated visualization of lattice paths, Project Euler 15</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/random-lattice-paths" target="_blank"> a larger animated visualization of lattice paths, Project Euler 15</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/theYard/" target="_blank"> The yard in VR, no need for glasses</a>
-		</h1>
-	
-	<h1>
-	      Read and explore<a href="https://greggelong.github.io/nanowrimo2020/" target="_blank"> the code novel for Nanowrimo 2020</a>
-		</h1>
-	<h1>
-	      Read a random sentence<a href="https://greggelong.github.io/cfg-chinese/" target="_blank"> generated by a Chinese Context Free Grammar rule set based on Chinese sentence frames.</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/collatz/" target="_blank"> a colorful visualization of the collatz conjecture.</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/maurerRose/" target="_blank"> a rotating Maurer Rose.</a>
-		</h1>
-	
-	<h1>
-	      Chat with<a href="https://greggelong.github.io/mars/" target="_blank"> a Mars rover. Rivescript chatbot that works with p5speech (Chrome only)</a>
-		</h1>
-	
-	<h1>
-	      Use<a href="https://greggelong.github.io/cfg_description/" target="_blank"> context free grammar to complete natural language tasks that are required of Grade 8 middle school students in Beijing public school English class.</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/logistic-map/" target="_blank"> the bifurcation diagram of the Logistic Map and watch the period doubling to chaos</a>
-		</h1>
-	
-	<h1>
-	      Create<a href="https://greggelong.github.io/dla/" target="_blank"> a fractal-like object using Diffusion-Limited Aggregation</a>
-		</h1>
-	
-	<h1>
-	      Create<a href="https://greggelong.github.io/koch/" target="_blank"> fractal coastlines with random Koch curves generated with L-systems</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/kochTreejs/" target="_blank"> a Koch landscape with fractal tree drawn with recursion and lines and rotate()</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/shiffmanSnake/" target="_blank"> auto-playing snake-like game sensing like a Braitenberg vehicle</a>
-		</h1>
-	
-	<h1>
-	      Interact<a href="https://greggelong.github.io/langtonsAnt/" target="_blank"> with a pair of Langton's Ants and watch their complex behavior</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/gurtle/" target="_blank"> a Koch landscape with fractal tree drawn with a turtle named gurtle</a>
-		</h1>
-	
-	<h1>
-	      Create<a href="https://greggelong.github.io/dynamicMondrian/" target="_blank"> a dynamic Mondrian painting</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/truf/" target="_blank"> interactive examples for Teaching Recursion Using Fractals</a>
-		</h1>
-	
-	
-       <h1>
-	      Explore<a href="https://greggelong.github.io/paperDragon/" target="_blank"> an interactive dragon curve</a>
-		</h1>
-	
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/binaryPlot/" target="_blank"> binary plots of the N, N^2, N^3, Triangular, and Collatz</a>
-		</h1>
-         
-	<h1>
-	      Play<a href="https://greggelong.github.io/bagels/" target="_blank"> the logic game Pico Fermi Bagels</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/orbit/" target="_blank"> The orbital pattern of Venus and Earth</a>
-		</h1>
-       
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/feldmanSnowflake/" target="_blank"> a fractal world, mouseX to the right to spin</a>
-		</h1>
-	
-	<h1>
-	      See<a href="https://greggelong.github.io/recursivePuppet/" target="_blank"> a recursive puppeteer, it's puppets all the way down, mouseX to leave traces</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/carpetBomb/" target="_blank"> the fractal nature of crater impacts on the moon</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/templeSquare/" target="_blank"> a random temple square, mouse click to spin</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/squareFractals/" target="_blank"> 511 square fractals based on a 9 bit seed</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/noiseIslands/" target="_blank"> a world of islands generated with Perlin noise</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/recedingLandscape/" target="_blank"> a retro landscape</a>
-		</h1>
-	
-	<h1>
-	      Learn<a href="https://greggelong.github.io/raven2/" target="_blank"> the Raven, with text to speech</a>
-		</h1>
-	
-	<h1>
-	      Play<a href="https://greggelong.github.io/sandpile/" target="_blank"> with a lively sandpile</a>
-		</h1>
-	
-	<h1>
-	      Create<a href="https://greggelong.github.io/pi_poem_random_2022/" target="_blank"> a Pi Day poem</a>
-		</h1>
-	<h1>
-	      Create<a href="https://greggelong.github.io/vanillaCanvas2/" target="_blank"> more random fractal trees (vanilla js)</a>
-		</h1>
-	
-	<h1>
-	      Zoom into<a href="https://greggelong.github.io/vanillaJsPhyllotaxis/" target="_blank"> a rainbow sunflower(vanilla js)</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/sunspot/" target="_blank"> the daily sunspot number for dates in history</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/collatz-castle-p5js/" target="_blank"> Collatz Castle, a Text Adventure based on 3n+1</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/antTurtle/" target="_blank"> A turtle based Langton's ant that can turn at different angles</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/p5-sketches-from-web-editor/arecibo" target="_blank"> The Arecibo message</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/burningShipP52022" target="_blank"> the burning ship fractal</a>
-		</h1>
-	
-	<h1>
-	      Play with<a href="https://greggelong.github.io/fallingSand/fallingSandP5" target="_blank"> a falling sand simulation </a>
-		</h1>
-	
-	<h1>
-	      Play with<a href="https://greggelong.github.io/fallingSand/fallingSandP5Life" target="_blank"> a falling sand simulation with Conway's game of life</a>
-		</h1>
-	
-	<h1>
-	      Watch<a href="https://greggelong.github.io/sort/bubbleSortAnimate/" target="_blank"> a bubble sort animation</a>
-		</h1>
-
-        <h1>
-	      Create<a href="https://greggelong.github.io/maze/binaryTreeAsciiConnect/" target="_blank"> binary tree mazes</a>
-		</h1>
-
-	 <h1>
-	      Watch<a href="https://greggelong.github.io/maze/binaryTreeAsciiRunners/" target="_blank"> an array of electronic mice running binary tree mazes</a>
-		</h1>
-	
-	 <h1>
-	      Read<a href="https://greggelong.github.io/maze/binaryTreeDijkstra1000/" target="_blank"> the Thousand Character Essay in the longest path of a random maze</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/amidakuji/amida/" target="_blank"> maze like paths in an animated Ghost ladder, or Amidi Kuji</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/fibautomata" target="_blank"> patterns in a visualization of the fibonacci and random interger sets as a grid, using a summing reduction to a single digit</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/pascalTriangleMonster" target="_blank"> the monsters that are created as the rows of Pascal triangle are plotted as 32 digit binary numbers in columns across the screen</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/wolframExNeighbor" target="_blank"> 1d cellular automata with a 16 bit update rule space. So there are 65536 rules instead of 256</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/fourier" target="_blank"> the fourier series for saw and square waves</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/orbit/fourierEpicycleOrbit" target="_blank"> the orbit patterns of Venus and Mars as Fourier Epicycles</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/wolframCircle" target="_blank"> Wolfram Elementary Cellular Automata plotted around a circle. Rules: 30, 110, 90, 150</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/wolfram3color" target="_blank"> Wolfram Elementary Cellular Automata 3 colors 3 neighbors totalistic</a>
-		</h1>
-	
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/genuary2023" target="_blank"> Genuary 2023 sketches and code</a>
-		</h1>
-	
-	<h1>
-	      Explore<a href="https://greggelong.github.io/functionPlot" target="_blank"> God's Eye: animated cobweb diagrams of multiple functions</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/iteratingLinear" target="_blank"> the four main types of fixed points for iterated linear functions</a>
-		</h1>
-
-          <h1>
-	      Translate<a href="https://greggelong.github.io/tapcode" target="_blank"> blinks into words using tap code</a>
-		</h1>
-           <h1>
-	      Translate<a href="https://greggelong.github.io/tapCodeIn" target="_blank"> letters into numbers and and blinks using tapcode </a>
-		</h1>
-	
-	 <h1>
-	      Generate<a href="https://greggelong.github.io/frequentFollowers" target="_blank"> text from a prompt using frequent following words from datamuse</a>
-		</h1>
-	
-	 <h1>
-	      Generate<a href="https://greggelong.github.io/childMarkov" target="_blank"> text of a childhood hallucination using a Markov chain of character level n-grams with autobiographical novel as a source text</a>
-		</h1>
-	 <h1>
-	      Generate<a href="https://greggelong.github.io/wordMarkov" target="_blank"> text of a childhood hallucination using a Markov chain of word level n-grams with autobiographical novel as a source text</a>
-		</h1>
-
-	 <h1>
-	      Explore<a href="https://greggelong.github.io/vonN" target="_blank"> celluar automata in a von Neumann neighborhod</a>
-		</h1>
-	
-	 <h1>
-	      Choose<a href="https://greggelong.github.io/dreamFate" target="_blank"> your fate with a branch made of a network graph which was designed in a dream</a>
-		</h1>
-	 <h1>
-	      Choose<a href="https://greggelong.github.io/dreamPopulation" target="_blank"> your fate with a population of optimistic and pessimistic network graphs which was designed in a dream</a>
-		</h1>
-	 <h1>
-	      Generate<a href="https://greggelong.github.io/bitic" target="_blank"> a biblical textual hallucination, with a sine wave visualization</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/wolframWord2" target="_blank"> the edges of meaning with cellular automata and English words</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/wolframWord1" target="_blank"> the edges of meaning with cellular automata and Chinese characters</a>
-		</h1>
-	<h1>
-	      Create<a href="https://greggelong.github.io/wordGap" target="_blank"> word lists with gaps for vocabulary</a>
-		</h1>
-	<h1>
-	      Explore<a href="https://greggelong.github.io/blancmange" target="_blank"> an animated blancmanage curve</a>
-		</h1>
-
-	<h1>
-	      Explore<a href="https://greggelong.github.io/bitwiseGraph" target="_blank"> an animated bitwise AND graph</a>
-		</h1>
-	<h1>
-	      Choose<a href="https://greggelong.github.io/rpsAgent" target="_blank"> your fate with a rock, paper scissors agent model</a>
-		</h1>
-
-	
-	<h1>
-	      Choose<a href="https://greggelong.github.io/rpsls" target="_blank"> your fate with a rock, paper scissors, lizard, Spock agent model</a>
-		</h1>
-
-	<h1>
-	      Explore<a href="https://greggelong.github.io/turtelTree/recTreesTurtle/" target="_blank"> some random recursive trees drawn with a turtle</a>
-		</h1>
-	<h1>
-	      Talk to<a href="https://greggelong.github.io/ebot/EbotP5" target="_blank"> a simple 'why question' chatbot that will reveal your values and fears</a>
-		</h1>
-
-	<h1>
-	      Explore<a href="https://greggelong.github.io/rpsca/" target="_blank"> a Rock, Paper, Scissors, Cellular Automata</a>
-		</h1>
-
-	
-	<h1>
-	      Change<a href="https://greggelong.github.io/undergroundBoat/" target="_blank"> your subway commute with this boat</a>
-		</h1>
-
-	
-	<h1>
-	      Iteract<a href="https://greggelong.github.io/snakeDry/" target="_blank"> with an animal transformed into an everyday tool</a>
-		</h1>
-
-	<h1>
-	      Iteract<a href="https://greggelong.github.io/shower/" target="_blank"> with the showerhead that announced WW3</a>
-		</h1>
-
-	<h1>
-	     Immerse<a href="https://greggelong.github.io/crackAutoCam/" target="_blank"> yourself in mesmerizing crack simulations using live video data with this algorithmic exploration</a>
-	      
-		</h1>
-	<h1>
-	     Explore<a href="https://greggelong.github.io/headTail/" target="_blank"> the disconnect between idea and expression with two two Braitenberg snakes</a>
-	      
-		</h1>
-
-	<h1>
-	     Explore<a href="https://greggelong.github.io/blend/" target="_blank"> I Ching Hexagrams and A.I. blended art</a>
-	      
-		</h1>
-
-	<h1>
-	     Explore<a href="https://greggelong.github.io/bricks/" target="_blank"> spontaneous beauty inspired by bricks that once signified bicycle parking spaces. please allow camera</a>
-	      
-		</h1>
-
-	<h1>
-	     Harness<a href="https://greggelong.github.io/pixelSortCam/" target="_blank"> the power of the Erosion Canvas and its transformative cracking algorithm. Please allow camera</a>
-	      
-		</h1>
-	<h1>
-	     Harness<a href="https://greggelong.github.io/pixsortDrop/" target="_blank"> the power of pixel sorting on an image from your computer</a>
-	      
-		</h1>
-	<h1>
-	     Generate<a href="https://greggelong.github.io/maclow/" target="_blank"> text using Jackson Mack Low's Diastic reading on any text</a>
-	      
-		</h1>
-	<h1>
-	     Generate<a href="https://greggelong.github.io/dropMarkovChar/" target="_blank"> text using character level n-grams and a Markov Chain on any text or multiple texts</a>
-	      
-		</h1>
-   </body>	
+<header>
+  <h1>Greg Kreisman &nbsp; 入乡随俗 &nbsp; 上善若水</h1>
+  <p class="subtitle">Conceptual Artist · Creative Technologist · Human-Machine Interaction · Physical Computing</p>
+
+  <div class="portrait-wrap">
+    <pre class="portrait">
+                                 一一                      
+                               水水水水水乡上一                  
+                          上水俗俗俗若俗俗俗若若俗若上一                
+                         一乡水俗随俗随随随随俗俗俗若若若乡               
+                       上水俗俗俗俗随随随随随随随随俗俗若若水水              
+                     上若俗俗俗俗俗俗俗随随随随随随随俗俗俗俗俗若水             
+                    若若俗俗俗俗俗俗俗俗随随随随随随随若俗俗俗俗俗若乡            
+                   上若若俗随俗俗俗俗俗随随俗俗随随俗俗随随若俗俗俗若若水           
+                   俗俗俗俗俗俗俗俗俗随随俗随随随随随俗随俗若随俗若若若上          
+                  一若俗俗俗俗俗俗若俗俗俗随随随俗随随俗俗随随俗俗俗俗若俗若          
+                  若俗随俗俗俗俗若俗俗俗随随俗随随随俗若随随俗俗俗俗若俗俗水         
+                  俗俗随随随随俗俗俗随俗俗俗俗随俗随俗若俗俗俗俗俗随俗俗俗俗俗乡        
+                  俗随随随随随俗俗俗俗俗俗俗若俗俗若水水水若俗若若俗俗俗俗俗俗若        
+                  俗随随随随随随俗若若若若俗若若若乡乡乡乡若俗水水若俗随俗若俗俗        
+                  若随随随随随若若若乡水俗水水若水上上上乡水乡水乡若俗俗随俗俗俗        
+                  若随随若水水水乡乡水水水乡乡乡若上上上乡上上水水若俗俗随若 乡        
+                  入水俗水水乡上上乡上乡若上乡上水入入上入上上乡乡乡若俗俗俗          
+                   水若俗水上上上上乡上水上上入乡入上上入入上上上上水若俗若          
+                   水水若上上上上上上入水上入上入入入入入入上上上上水若若水          
+                  一上水乡上上上上入入入入入入入入入入入入入入上上上上若水乡          
+                  入上若乡上上入入入入入入入入入入入入入入上上上上上上若若入乡         
+                  水入水上上上乡乡乡上上入入入入上上入上乡水水水乡上上若水入水         
+                  乡入水上上乡乡乡乡若若水水上入上水若若若乡上乡水上上乡水一上         
+                  入入乡上上上乡俗俗随乡若水上入入乡水上若若若若乡上上上乡上上         
+                  入上乡上入上上上入上上入上上入上上入上上上入上上上上上上乡上入        
+                  入入上上入入入上上乡上上上上入上上上上乡上上入入入上上上入上入        
+                  入入入上上入入入入入入上上上入上上上入入入入入入入上上入入入入        
+                  入入入上上入入入入入入上上上入上上上入入入入入入入上上入上入入        
+                  一入上上上上入入入入入上上上入入上乡入入入入入上上上上上入入入        
+                  入入上上上上入入入入入乡上入入上上上乡入入入入入上上上上入入         
+                   入入上上上入入入入上上上入一入上上上上入入入入上上上上入入         
+                    入上上上入入入入上上若上上上乡乡上上入入入入上上上上           
+                    上上上上上入入入入上乡乡乡乡上上上上入入入上上上上上           
+                    入上上上上入入入上上上入上入入上上上上入上上乡上上上           
+                     上上上上上上入上上上入上入入上上上上上上乡乡上上上           
+                     上上上上上上上乡乡乡乡上上水若水水上上上上乡上上入           
+                     一上上上上上上上上入入入入上上上上上上上乡上上上            
+                      上上上上上上入入上上上上上上上入上上上乡乡乡上            
+                       乡乡上上上上上入上上上上上入上上上乡乡乡乡俗一           
+                     若若乡乡上上上上上入入入入入入上上上乡乡乡乡乡随乡           
+                    若若随上乡乡上上上入入入入入入入上上乡乡乡乡乡乡随随若一         
+                  乡入若上水上乡乡乡上上上入入入入入入上上乡水乡水乡乡随善随上一        
+                 一入上随上上上上乡水乡乡上上入上上入上上乡水水水乡乡上上上随随乡乡        
+             乡上入上上若俗随水上上上乡乡水乡上上上上上上乡上水水乡乡乡上上上俗随若水上上      
+           水水若上乡乡若俗俗俗乡乡上上上上乡水水若水若水水水水水水乡乡上上上上俗俗俗水水乡入水一入入 
+        入上水水水上上入上上上若随入若上上上上上乡乡乡水水水乡乡水水乡乡上上上上上俗俗俗入一乡水上入一上上
+        上上上入水水入一上乡入入俗一若上上上上上上乡乡水水水乡水乡乡乡乡上上上上上俗若若水一入乡水若水乡乡
+        入入水若俗入乡乡若水上上随入水上上上上上上乡乡水水水水乡乡乡乡上上上上上水俗水水乡水乡一入上若若俗
+        一一上乡乡上上水若乡上水若上乡俗上上上上上上乡乡乡水水乡乡上上上上上上上若俗入乡若若乡一一上水乡乡
+        入上水乡入上水乡上入乡乡乡水乡若上入上入入入上上上上上上入上上上上上上上若乡入若若水入上乡若水乡乡
+        入上若一一一入入一一一若水乡上水上入入入入入入入入上入入入入入入入入入上若水若乡乡上水乡水水若若若
+        入入水入一一入入一一一若若水乡水入上入入入入入入入入入入入入入入入入入上上乡上入水若善水乡上上若水
+        一入上俗乡乡水乡上乡水乡若水若若乡乡上入入入入入入入入入入入入入入入入乡入乡上水上善善水上入乡水若
+        一一上上乡上若随随随乡上乡一一乡若俗水乡入入入入入入入入入入入入入入随入上入水俗善善随俗水乡俗水乡
+        一上水水水上一上水水若乡一一水水上若乡乡随水入入上入入入入入入入随随一上入入若水若随随俗若入乡乡上
+        入乡若水若入上水俗俗俗水上上若水水上乡乡随随随随随俗水水随随随善随一入一一水若乡水水乡上入入上乡水
+        入水若若俗上上若若若俗乡乡乡若随随乡乡入水随随随随随随随随随随随随乡一入乡乡乡乡俗俗水乡上上水若若
+        一上乡乡水一一上水若俗乡乡乡若俗俗随俗水水随随随随随随随随随随随乡入上水水水乡水俗俗若上入上乡若若
+        一上上乡水一一上上乡乡一一入水若若水水随若若水随随随随随随随随水入上若若随水水若俗俗若上上上乡水水
+        入乡水水乡入入水水水水入入一乡乡若乡入若俗俗乡水随随随随随随随入若若俗俗俗上上乡若水上一一一上乡乡
+        入上若若上入入水若水若上入上乡乡乡上上水俗水若乡俗随随随随随入一水水若若水上入乡乡乡上一一一上乡乡
+        入乡若若上入入水若若若入入入水俗俗水上上俗若若上乡随随随随随入水上水若俗若上上水水水水入入入乡若若</pre>
+  </div>
+
+  <nav class="quick-links">
+    <a href="mailto:gkreisman@gmail.com">gkreisman@gmail.com</a>
+    <a href="https://github.com/greggelong" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.instagram.com/gregkreisman/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://greggelong.github.io/workers" target="_blank" rel="noopener">Art Workers Site</a>
+    <a href="https://greggelong.github.io/aiGregChat" target="_blank" rel="noopener">Chat with AI Greg</a>
+    <a href="/gallery_dark.html" target="_blank" rel="noopener">Retro Terminal Gallery</a>
+  </nav>
+</header>
+
+<div class="controls">
+  <input type="text" id="searchInput" placeholder="Filter links..." aria-label="Filter links">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="workers">Art Workers &amp; AI</button>
+  <button class="filter-btn" data-filter="cam">Webcam &amp; Vision</button>
+  <button class="filter-btn" data-filter="math">Math &amp; CA</button>
+  <button class="filter-btn" data-filter="text">Text &amp; Lang</button>
+  <button class="filter-btn" data-filter="other">Web Serial, Games &amp; Hardware</button>
+  <span class="count-info" id="countInfo"></span>
+</div>
+
+<main id="archive">
+
+  <section class="category" data-cat="workers">
+    <h2>Art Workers, AI &amp; Social Systems</h2>
+    <ul class="link-list">
+      <li><a href="https://greggelong.github.io/aiBoss" target="_blank">aiBoss</a> — Art Workers AI Boss</li>
+      <li><a href="https://greggelong.github.io/aiBossChat" target="_blank">aiBossChat</a> — Chat with the AI boss (Pollinations AI)</li>
+      <li><a href="https://greggelong.github.io/AiBossVision" target="_blank">AiBossVision</a></li>
+      <li><a href="https://greggelong.github.io/jiehuoSegLev/" target="_blank">jiehuoSegLev</a> — Official Art Workers papers from your face</li>
+      <li><a href="https://greggelong.github.io/jiehuo/" target="_blank">jiehuo</a> — Art Workers papers with background</li>
+      <li><a href="https://greggelong.github.io/jiehuoSeg" target="_blank">jiehuoSeg</a></li>
+      <li><a href="https://greggelong.github.io/socialCredit/" target="_blank">socialCredit</a> — Scan your face and get your social credit score</li>
+      <li><a href="https://greggelong.github.io/awrecogFull/" target="_blank">awrecogFull</a> — Find Art Workers (full-screen recognition system)</li>
+      <li><a href="https://greggelong.github.io/awrecog/" target="_blank">awrecog</a> — Find Art Workers (640×480 recognition system)</li>
+      <li><a href="https://greggelong.github.io/xingWenTu/" target="_blank">xingWenTu</a> — See your labor written in the stars (640×480)</li>
+      <li><a href="https://greggelong.github.io/xingWenTuFull/" target="_blank">xingWenTuFull</a> — See your labor written in the stars (full screen)</li>
+      <li><a href="https://greggelong.github.io/workerFaceMask/" target="_blank">workerFaceMask</a> — Lose your identity, become one with the Art Workers</li>
+      <li><a href="https://greggelong.github.io/emoComp" target="_blank">emoComp</a> — Explore toxic emotional relationship with AI (best in Chrome)</li>
+      <li><a href="https://greggelong.github.io/emoPhotoBooth" target="_blank">emoPhotoBooth</a> — Data collection for emoComp</li>
+      <li><a href="https://greggelong.github.io/emoWork" target="_blank">emoWork</a> — Coding workshop</li>
+      <li><a href="https://greggelong.github.io/emotionInvade" target="_blank">emotionInvade</a> — Play Space Invaders with your emotions</li>
+      <li><a href="https://greggelong.github.io/emotionD" target="_blank">emotionD</a> — AI boss reads your emotions</li>
+      <li><a href="https://greggelong.github.io/didPaizi" target="_blank">didPaizi</a> — Interactive Art Workers work sign</li>
+      <li><a href="https://greggelong.github.io/newDiDi" target="_blank">newDiDi</a> — New version of the DiDi app</li>
+      <li><a href="https://greggelong.github.io/artWorkerLand" target="_blank">artWorkerLand</a> — Explore an Art Worker 3D virtual world</li>
+      <li><a href="https://greggelong.github.io/artWorkerVR" target="_blank">artWorkerVR</a> — Art Worker 3D virtual world with VR headset</li>
+      <li><a href="https://greggelong.github.io/artWorkerBoat" target="_blank">artWorkerBoat</a></li>
+      <li><a href="https://greggelong.github.io/awBag" target="_blank">awBag</a></li>
+      <li><a href="https://greggelong.github.io/awHanzi/" target="_blank">awHanzi</a> — Art Workers set phrase image generation gallery</li>
+      <li><a href="https://greggelong.github.io/newHanzi/" target="_blank">newHanzi</a> — Art Workers set phrase image generation tool</li>
+      <li><a href="https://greggelong.github.io/newHanzi2" target="_blank">newHanzi2</a></li>
+      <li><a href="https://greggelong.github.io/aw2dgrid/" target="_blank">aw2dgrid</a> — Generative arrangement of building items on a grid</li>
+      <li><a href="https://greggelong.github.io/aw2dgridworker/" target="_blank">aw2dgridworker</a> — Arrangement of silhouette workers on grid</li>
+      <li><a href="https://greggelong.github.io/artWorkerMatrix/" target="_blank">artWorkerMatrix</a> — Recursive fractal matrix of Art Worker blocks</li>
+      <li><a href="https://greggelong.github.io/workerArtistAi/" target="_blank">workerArtistAi</a> — Worker, Artist, and AI chase each other in endless cycles</li>
+      <li><a href="https://greggelong.github.io/artworkerEvolve16/" target="_blank">artworkerEvolve16</a> — Art Worker evolutionary algorithm</li>
+      <li><a href="https://greggelong.github.io/laobanMeeting" target="_blank">laobanMeeting</a></li>
+      <li><a href="https://greggelong.github.io/laobanShenzhen/" target="_blank">laobanShenzhen</a> — AI boss bubble sort instructions</li>
+      <li><a href="https://greggelong.github.io/awBubble/" target="_blank">awBubble</a> — AI boss 3D bubble sort visualization</li>
+      <li><a href="https://greggelong.github.io/planGridBox/" target="_blank">planGridBox</a> — AI boss 3D grid placement visualization and plan</li>
+      <li><a href="https://greggelong.github.io/laserTalk" target="_blank">laserTalk</a> — Web version of a talk on Art Workers and AI</li>
+      <li><a href="https://greggelong.github.io/notDouBao" target="_blank">notDouBao</a></li>
+      <li><a href="https://greggelong.github.io/dongnan" target="_blank">dongnan</a> — Art Workers' AI fortune teller 东南西北</li>
+      <li><a href="https://greggelong.github.io/urbanAlternate" target="_blank">urbanAlternate</a> — Bricks: code, performance &amp; alternate reality public works</li>
+      <li><a href="https://greggelong.github.io/workerTextMirror" target="_blank">workerTextMirror</a></li>
+      <li><a href="https://greggelong.github.io/moel/" target="_blank">moel</a> — Tools for the Manual of Everyday Life</li>
+      <li><a href="https://greggelong.github.io/socialBabel" target="_blank">socialBabel</a> — The space of all social media posts</li>
+      <li><a href="https://greggelong.github.io/mars/" target="_blank">mars</a> — RiveScript Mars rover chatbot with p5.speech (Chrome only)</li>
+      <li><a href="https://greggelong.github.io/ebot/EbotP5" target="_blank">ebot</a> — Simple 'why question' chatbot</li>
+      <li><a href="https://greggelong.github.io/retroBBS" target="_blank">retroBBS</a> — Serverless retro BBS powered by Supabase</li>
+      <li><a href="https://greggelong.github.io/blend/" target="_blank">blend</a> — I Ching hexagrams and AI blended art</li>
+    </ul>
+  </section>
+
+  <section class="category" data-cat="cam">
+    <h2>Webcam, Mirrors &amp; Computer Vision</h2>
+    <ul class="link-list">
+      <li><a href="https://greggelong.github.io/fireBreathing/" target="_blank">fireBreathing</a> — Hacked facial scanner: fire breathing</li>
+      <li><a href="https://greggelong.github.io/notAllThereE" target="_blank">notAllThereE</a> — Person segmentation glitch (rear camera)</li>
+      <li><a href="https://greggelong.github.io/notAllThere" target="_blank">notAllThere</a> — Person segmentation glitch (front camera)</li>
+      <li><a href="https://greggelong.github.io/webCamSlice" target="_blank">webCamSlice</a> — No AI, just slices and shuffles webcam</li>
+      <li><a href="https://greggelong.github.io/eyeNotAi" target="_blank">eyeNotAi</a> — Compound eye from webcam (no AI)</li>
+      <li><a href="https://greggelong.github.io/synthand" target="_blank">synthand</a> — Hand position pipeline and simple synthesizer</li>
+      <li><a href="https://greggelong.github.io/earthday" target="_blank">earthday</a> — Webcam: see your world as a sphere</li>
+      <li><a href="https://greggelong.github.io/glitchCa" target="_blank">glitchCa</a> — Glitching webcam cellular automata</li>
+      <li><a href="https://greggelong.github.io/chengzi" target="_blank">chengzi</a> — A mirror in oranges</li>
+      <li><a href="https://greggelong.github.io/breatheOnPrime" target="_blank">breatheOnPrime</a> — Breathe only on a prime number webcam</li>
+      <li><a href="https://greggelong.github.io/cfolkm" target="_blank">cfolkm</a> — Mirror with traditional folk items</li>
+      <li><a href="https://greggelong.github.io/folkCam" target="_blank">folkCam</a> — Bless this mess! Webcam needle-point</li>
+      <li><a href="https://greggelong.github.io/obdee" target="_blank">obdee</a> — Object detection in the browser</li>
+      <li><a href="https://greggelong.github.io/primalVisionSM" target="_blank">primalVisionSM</a> — Edge detection / early computer vision</li>
+      <li><a href="https://greggelong.github.io/primalVisionSobel" target="_blank">primalVisionSobel</a> — Sobel edge detection</li>
+      <li><a href="https://greggelong.github.io/primalVisionFront" target="_blank">primalVisionFront</a></li>
+      <li><a href="https://greggelong.github.io/primalVision/" target="_blank">primalVision</a> — Bright pixels &amp; dark edges connected (mobile only)</li>
+      <li><a href="https://greggelong.github.io/gemCodeNoseMouth" target="_blank">gemCodeNoseMouth</a> — Draw with your nose and mouth</li>
+      <li><a href="https://greggelong.github.io/noseDraw" target="_blank">noseDraw</a> — Dance and draw with your nose (PoseNet, CAFAM)</li>
+      <li><a href="https://greggelong.github.io/gridCam16/" target="_blank">gridCam16</a> — Progressive grid swapping camera</li>
+      <li><a href="https://greggelong.github.io/objMirror/" target="_blank">objMirror</a> — Mirror with building items</li>
+      <li><a href="https://greggelong.github.io/mirror/" target="_blank">mirror</a> — Mirrors for mirror workshop</li>
+      <li><a href="https://greggelong.github.io/ham/" target="_blank">ham</a> — Make your own character image using webcam</li>
+      <li><a href="https://greggelong.github.io/chinese-character-mirror/" target="_blank">chinese-character-mirror</a> — The Chinese character mirror</li>
+      <li><a href="https://greggelong.github.io/slowEye" target="_blank">slowEye</a></li>
+      <li><a href="https://greggelong.github.io/slowEyeB/" target="_blank">slowEyeB</a> — Time-slowing ghost camera (mobile only)</li>
+      <li><a href="https://greggelong.github.io/crackAutoCam/" target="_blank">crackAutoCam</a> — Crack simulations using live video</li>
+      <li><a href="https://greggelong.github.io/bricks/" target="_blank">bricks</a> — Inspired by bicycle parking space bricks (camera)</li>
+      <li><a href="https://greggelong.github.io/pixelSortCam/" target="_blank">pixelSortCam</a> — Erosion canvas &amp; cracking algorithm (camera)</li>
+      <li><a href="https://greggelong.github.io/pixsortDrop/" target="_blank">pixsortDrop</a> — Pixel sorting on any dropped image</li>
+      <li><a href="https://greggelong.github.io/evolveMachine" target="_blank">evolveMachine</a> — Evolutionary algorithm &amp; microscope webcam</li>
+      <li><a href="https://greggelong.github.io/polarConstellationCam" target="_blank">polarConstellationCam</a></li>
+    </ul>
+  </section>
+
+  <section class="category" data-cat="math">
+    <h2>Math, Fractals, Cellular Automata &amp; Genuary</h2>
+    <ul class="link-list">
+      <li><a href="https://greggelong.github.io/genuary2026" target="_blank">genuary2026</a></li>
+      <li><a href="https://greggelong.github.io/genuary2025" target="_blank">genuary2025</a></li>
+      <li><a href="https://greggelong.github.io/genuary2023" target="_blank">genuary2023</a></li>
+      <li><a href="https://greggelong.github.io/gridDraw/" target="_blank">gridDraw</a> — Algorithmically controlled mark-making on grid</li>
+      <li><a href="https://greggelong.github.io/fence10print/" target="_blank">fence10print</a> — Blue barriers generative maze referencing 10PRINT</li>
+      <li><a href="https://greggelong.github.io/10print-prime/" target="_blank">10print-prime</a> — 10 PRINT with prime numbers</li>
+      <li><a href="https://greggelong.github.io/collatzNeighbors" target="_blank">collatzNeighbors</a></li>
+      <li><a href="https://greggelong.github.io/collatz3d" target="_blank">collatz3d</a> — Collatz game in 3D</li>
+      <li><a href="https://greggelong.github.io/collatzCA/" target="_blank">collatzCA</a> — Cellular automaton map of Collatz conjecture</li>
+      <li><a href="https://greggelong.github.io/collatz/" target="_blank">collatz</a> — Colorful visualization of Collatz conjecture</li>
+      <li><a href="https://greggelong.github.io/collatz-castle-p5js/" target="_blank">collatz-castle-p5js</a> — Text adventure based on 3n+1</li>
+      <li><a href="https://greggelong.github.io/pascalTree" target="_blank">pascalTree</a></li>
+      <li><a href="https://greggelong.github.io/pascalTriangleMonster" target="_blank">pascalTriangleMonster</a> — Pascal's triangle in 32-bit binary columns</li>
+      <li><a href="https://greggelong.github.io/p5-sketches-from-web-editor/pascal-triangle-festive/" target="_blank">pascal-triangle-festive</a></li>
+      <li><a href="https://greggelong.github.io/game-of-life-p5js/" target="_blank">game-of-life-p5js</a> — Conway's Game of Life</li>
+      <li><a href="https://greggelong.github.io/game-of-life-python-cpp-c64/" target="_blank">game-of-life-python-cpp-c64</a> — Game of Life: Python, C++, C64 BASIC</li>
+      <li><a href="https://greggelong.github.io/gregOfLife/" target="_blank">gregOfLife</a> — The GREG of Life</li>
+      <li><a href="https://greggelong.github.io/philOfLife/" target="_blank">philOfLife</a> — The Philosophy of Life</li>
+      <li><a href="https://greggelong.github.io/wolfram_CA_input/" target="_blank">wolfram_CA_input</a> — Wolfram CA rules 0–255</li>
+      <li><a href="https://greggelong.github.io/CA-collider/" target="_blank">CA-collider</a> — Collide two Wolfram CA rules</li>
+      <li><a href="https://greggelong.github.io/wolfp52022/" target="_blank">wolfp52022</a> — Chunky Wolfram CA rule 90 folk pattern</li>
+      <li><a href="https://greggelong.github.io/wolframExNeighbor" target="_blank">wolframExNeighbor</a> — 1D CA with 16-bit rule space (65,536 rules)</li>
+      <li><a href="https://greggelong.github.io/wolframCircle" target="_blank">wolframCircle</a> — Wolfram CA plotted around a circle</li>
+      <li><a href="https://greggelong.github.io/wolfram3color" target="_blank">wolfram3color</a> — 3-color totalistic Wolfram CA</li>
+      <li><a href="https://greggelong.github.io/vonN" target="_blank">vonN</a> — Cellular automata in a von Neumann neighborhood</li>
+      <li><a href="https://greggelong.github.io/rpsca/" target="_blank">rpsca</a> — Rock, Paper, Scissors cellular automata</li>
+      <li><a href="https://greggelong.github.io/mandelbrot-maps-julia/" target="_blank">mandelbrot-maps-julia</a> — Mandelbrot set as a map for Julia sets</li>
+      <li><a href="https://greggelong.github.io/mandelbrot-explore/" target="_blank">mandelbrot-explore</a> — Zoom 13 levels into Mandelbrot</li>
+      <li><a href="https://greggelong.github.io/burningShipP52022" target="_blank">burningShipP52022</a> — Burning Ship fractal</li>
+      <li><a href="https://greggelong.github.io/pythagorean-trees/" target="_blank">pythagorean-trees</a> — Recursive and non-recursive Pythagorean trees</li>
+      <li><a href="https://greggelong.github.io/L-systems/" target="_blank">L-systems</a></li>
+      <li><a href="https://greggelong.github.io/koch/" target="_blank">koch</a> — Fractal coastlines with random Koch curves</li>
+      <li><a href="https://greggelong.github.io/kochTreejs/" target="_blank">kochTreejs</a> — Koch landscape with recursive fractal tree</li>
+      <li><a href="https://greggelong.github.io/gurtle/" target="_blank">gurtle</a> — Koch landscape drawn with a turtle</li>
+      <li><a href="https://greggelong.github.io/turtelTree/recTreesTurtle/" target="_blank">recTreesTurtle</a> — Random recursive trees drawn with a turtle</li>
+      <li><a href="https://greggelong.github.io/vanillaCanvas2/" target="_blank">vanillaCanvas2</a> — Random fractal trees (vanilla JS)</li>
+      <li><a href="https://greggelong.github.io/paperDragon/" target="_blank">paperDragon</a> — Interactive dragon curve</li>
+      <li><a href="https://greggelong.github.io/truf/" target="_blank">truf</a> — Teaching Recursion Using Fractals</li>
+      <li><a href="https://greggelong.github.io/feldmanSnowflake/" target="_blank">feldmanSnowflake</a> — Fractal world</li>
+      <li><a href="https://greggelong.github.io/squareFractals/" target="_blank">squareFractals</a> — 511 square fractals from a 9-bit seed</li>
+      <li><a href="https://greggelong.github.io/chladni3d" target="_blank">chladni3d</a> — Sound and cymatics with Chladni equation</li>
+      <li><a href="https://greggelong.github.io/lissaWave" target="_blank">lissaWave</a> — Lissajous waves for an art project</li>
+      <li><a href="https://greggelong.github.io/p5-sketches-from-web-editor/lissajous-curve/" target="_blank">lissajous-curve</a> — Lissajous curve with sliders</li>
+      <li><a href="https://greggelong.github.io/artwave" target="_blank">artwave</a> — Waves for an art project</li>
+      <li><a href="https://greggelong.github.io/fourier" target="_blank">fourier</a> — Fourier series for saw and square waves</li>
+      <li><a href="https://greggelong.github.io/orbit/fourierEpicycleOrbit" target="_blank">fourierEpicycleOrbit</a> — Venus &amp; Mars orbits as Fourier epicycles</li>
+      <li><a href="https://greggelong.github.io/orbit/" target="_blank">orbit</a> — Orbital pattern of Venus and Earth</li>
+      <li><a href="https://greggelong.github.io/circle_illusion/" target="_blank">circle_illusion</a> — Circle illusion with trig functions</li>
+      <li><a href="https://greggelong.github.io/maurerRose/" target="_blank">maurerRose</a> — Rotating Maurer Rose</li>
+      <li><a href="https://greggelong.github.io/modular-mult/" target="_blank">modular-mult</a> — Modular multiplication visualization</li>
+      <li><a href="https://greggelong.github.io/primeSpiral/" target="_blank">primeSpiral</a> — Spiral of prime numbers</li>
+      <li><a href="https://greggelong.github.io/euler9/" target="_blank">euler9</a> — Pythagorean triples (Project Euler 9)</li>
+      <li><a href="https://greggelong.github.io/lattice-paths" target="_blank">lattice-paths</a> — Project Euler 15</li>
+      <li><a href="https://greggelong.github.io/random-lattice-paths" target="_blank">random-lattice-paths</a> — Larger lattice paths visualization</li>
+      <li><a href="https://greggelong.github.io/logistic-map/" target="_blank">logistic-map</a> — Bifurcation diagram</li>
+      <li><a href="https://greggelong.github.io/logMap25" target="_blank">logMap25</a></li>
+      <li><a href="https://greggelong.github.io/functionPlot" target="_blank">functionPlot</a> — God's Eye: animated cobweb diagrams</li>
+      <li><a href="https://greggelong.github.io/iteratingLinear" target="_blank">iteratingLinear</a> — Fixed points for iterated linear functions</li>
+      <li><a href="https://greggelong.github.io/blancmange" target="_blank">blancmange</a> — Animated blancmange curve</li>
+      <li><a href="https://greggelong.github.io/bitwiseGraph" target="_blank">bitwiseGraph</a> — Animated bitwise AND graph</li>
+      <li><a href="https://greggelong.github.io/binaryMapping/" target="_blank">binaryMapping</a> — Binary mapping to create recursive-like images</li>
+      <li><a href="https://greggelong.github.io/binaryPlot/" target="_blank">binaryPlot</a> — Binary plots of N, N², N³, Triangular, Collatz</li>
+      <li><a href="https://greggelong.github.io/chaos-game/" target="_blank">chaos-game</a> — The Chaos Game</li>
+      <li><a href="https://greggelong.github.io/marching-squares/" target="_blank">marching-squares</a> — Perlin noise (featured on The Coding Train)</li>
+      <li><a href="https://greggelong.github.io/dla/" target="_blank">dla</a> — Diffusion-Limited Aggregation</li>
+      <li><a href="https://greggelong.github.io/sandpile/" target="_blank">sandpile</a> — Lively sandpile</li>
+      <li><a href="https://greggelong.github.io/fallingSand/fallingSandP5" target="_blank">fallingSandP5</a> — Falling sand simulation</li>
+      <li><a href="https://greggelong.github.io/fallingSand/fallingSandP5Life" target="_blank">fallingSandP5Life</a> — Falling sand + Game of Life</li>
+      <li><a href="https://greggelong.github.io/langtonsAnt/" target="_blank">langtonsAnt</a> — Pair of Langton's Ants</li>
+      <li><a href="https://greggelong.github.io/antTurtle/" target="_blank">antTurtle</a> — Turtle-based Langton's ant</li>
+      <li><a href="https://greggelong.github.io/fibautomata" target="_blank">fibautomata</a> — Fibonacci &amp; random integer summing grid</li>
+      <li><a href="https://greggelong.github.io/vanillaJsPhyllotaxis/" target="_blank">vanillaJsPhyllotaxis</a> — Rainbow sunflower (vanilla JS)</li>
+      <li><a href="https://greggelong.github.io/sort/bubbleSortAnimate/" target="_blank">bubbleSortAnimate</a> — Bubble sort animation</li>
+      <li><a href="https://greggelong.github.io/maze/binaryTreeAsciiConnect/" target="_blank">binaryTreeAsciiConnect</a> — Binary tree mazes</li>
+      <li><a href="https://greggelong.github.io/maze/binaryTreeAsciiRunners/" target="_blank">binaryTreeAsciiRunners</a> — Electronic mice running mazes</li>
+    </ul>
+  </section>
+
+  <section class="category" data-cat="text">
+    <h2>Text, Language &amp; Generative Poetry</h2>
+    <ul class="link-list">
+      <li><a href="https://greggelong.github.io/landscape_qianziwen/" target="_blank">landscape_qianziwen</a> — Thousand Character Landscape</li>
+      <li><a href="https://greggelong.github.io/maze/binaryTreeDijkstra1000/" target="_blank">binaryTreeDijkstra1000</a> — Thousand Character Essay in a maze's longest path</li>
+      <li><a href="https://greggelong.github.io/hanzi-tree/" target="_blank">hanzi-tree</a> — Fractal tree of seal script characters</li>
+      <li><a href="https://greggelong.github.io/lanting" target="_blank">lanting</a></li>
+      <li><a href="https://greggelong.github.io/markovCharImage" target="_blank">markovCharImage</a> — Markov chain N-gram generated images</li>
+      <li><a href="https://greggelong.github.io/childMarkov" target="_blank">childMarkov</a> — Character n-gram Markov chain from autobiographical novel</li>
+      <li><a href="https://greggelong.github.io/wordMarkov" target="_blank">wordMarkov</a> — Word n-gram Markov chain from autobiographical novel</li>
+      <li><a href="https://greggelong.github.io/dropMarkovChar/" target="_blank">dropMarkovChar</a> — Character n-gram Markov chain on any dropped text</li>
+      <li><a href="https://greggelong.github.io/diastic/" target="_blank">diastic</a> — Poem from Kafka's Metamorphosis</li>
+      <li><a href="https://greggelong.github.io/maclow/" target="_blank">maclow</a> — Jackson Mac Low's diastic reading on any text</li>
+      <li><a href="https://greggelong.github.io/wordScramble/" target="_blank">wordScramble</a> — Word and text scrambler</li>
+      <li><a href="https://greggelong.github.io/piPoet" target="_blank">piPoet</a> — Sketch for Pi Day</li>
+      <li><a href="https://greggelong.github.io/pi_poem_random_2022/" target="_blank">pi_poem_random_2022</a> — Pi Day poem generator</li>
+      <li><a href="https://greggelong.github.io/nanowrimo2020/" target="_blank">nanowrimo2020</a> — Code novel for NaNoWriMo 2020</li>
+      <li><a href="https://greggelong.github.io/context-free-grammar/" target="_blank">context-free-grammar</a> — Context-free grammar of Cuko the dog</li>
+      <li><a href="https://greggelong.github.io/cfg-chinese/" target="_blank">cfg-chinese</a> — Chinese Context-Free Grammar</li>
+      <li><a href="https://greggelong.github.io/cfg_description/" target="_blank">cfg_description</a> — Grade 8 Beijing English CFG tasks</li>
+      <li><a href="https://greggelong.github.io/frequentFollowers" target="_blank">frequentFollowers</a> — Datamuse frequent following words</li>
+      <li><a href="https://greggelong.github.io/bitic" target="_blank">bitic</a> — Biblical textual hallucination + sine wave</li>
+      <li><a href="https://greggelong.github.io/wolframWord2" target="_blank">wolframWord2</a> — Cellular automata and English words</li>
+      <li><a href="https://greggelong.github.io/wolframWord1" target="_blank">wolframWord1</a> — Cellular automata and Chinese characters</li>
+      <li><a href="https://greggelong.github.io/wordGap" target="_blank">wordGap</a> — Word lists with gaps for vocabulary</li>
+      <li><a href="https://greggelong.github.io/raven2/" target="_blank">raven2</a> — The Raven with text-to-speech</li>
+      <li><a href="https://greggelong.github.io/aiPoetWto" target="_blank">aiPoetWto</a> — Freedom of Information Act cable about poetic work</li>
+      <li><a href="https://greggelong.github.io/tapcode" target="_blank">tapcode</a> — Translate blinks into words using tap code</li>
+      <li><a href="https://greggelong.github.io/tapCodeIn" target="_blank">tapCodeIn</a> — Translate letters into numbers and blinks</li>
+      <li><a href="https://editor.p5js.org/greggelong/present/vIR2PPr_Q" target="_blank">HSK &amp; Seal Script</a> — (p5.js editor)</li>
+    </ul>
+  </section>
+
+  <section class="category" data-cat="other">
+    <h2>Web Serial, Games, Hardware &amp; Other Experiments</h2>
+    <ul class="link-list">
+      <li><a href="https://greggelong.github.io/alcohol2/" target="_blank" rel="noopener">alcohol2</a> — MQ-3 alcohol sensor Web Serial bridge, webcam distortion &amp; fortune kaleidoscope</li>
+      <li><a href="https://github.com/greggelong/geigerWebSerial" target="_blank" rel="noopener">geigerWebSerial</a> — Arduino Uno R3 / J305 Geiger counter &amp; OLED Web Serial bridge (repo)</li>
+      <li><a href="https://github.com/greggelong/ginkoStinko" target="_blank" rel="noopener">ginkoStinko</a> — Olfactory Memory: ESP32 + ENS160 TVOC Web Serial &amp; audio piece (repo)</li>
+      <li><a href="https://greggelong.github.io/cosmicRay" target="_blank">cosmicRay</a> — Cosmic rays detector visualization</li>
+      <li><a href="https://greggelong.github.io/cosmicRayPhone" target="_blank">cosmicRayPhone</a> — Phone version for airplanes</li>
+      <li><a href="https://greggelong.github.io/sunspot/" target="_blank">sunspot</a> — Daily sunspot numbers in history</li>
+      <li><a href="https://greggelong.github.io/telescopeView" target="_blank">telescopeView</a></li>
+      <li><a href="https://greggelong.github.io/sboat" target="_blank">sboat</a> — Commute &amp; sunspot cycle with the underground boat</li>
+      <li><a href="https://greggelong.github.io/undergroundBoat/" target="_blank">undergroundBoat</a> — Change your subway commute with this boat</li>
+      <li><a href="https://greggelong.github.io/aquaticSearch" target="_blank">aquaticSearch</a> — A retro game that never was</li>
+      <li><a href="https://greggelong.github.io/looklove_c64/" target="_blank">looklove_c64</a> — New Commodore 64 game: Look Love</li>
+      <li><a href="https://greggelong.github.io/p5-sketches-from-web-editor/c64-sprite-editor/" target="_blank">c64-sprite-editor</a> — Commodore 64 sprite editor</li>
+      <li><a href="https://greggelong.github.io/p5-sketches-from-web-editor/beauty-invaders/" target="_blank">beauty-invaders</a> — Abstract invaders game</li>
+      <li><a href="https://greggelong.github.io/bagels/" target="_blank">bagels</a> — Logic game Pico Fermi Bagels</li>
+      <li><a href="https://greggelong.github.io/shiffmanSnake/" target="_blank">shiffmanSnake</a> — Auto-playing Braitenberg snake</li>
+      <li><a href="https://greggelong.github.io/headTail/" target="_blank">headTail</a> — Two Braitenberg snakes</li>
+      <li><a href="https://greggelong.github.io/vehicles/" target="_blank">vehicles</a> — Autonomous steering agents</li>
+      <li><a href="https://greggelong.github.io/rpsAgent" target="_blank">rpsAgent</a> — Rock, paper, scissors agent model</li>
+      <li><a href="https://greggelong.github.io/rpsls" target="_blank">rpsls</a> — Rock, paper, scissors, lizard, Spock agent model</li>
+      <li><a href="https://greggelong.github.io/dreamFate" target="_blank">dreamFate</a> — Network graph designed in a dream</li>
+      <li><a href="https://greggelong.github.io/dreamPopulation" target="_blank">dreamPopulation</a> — Optimistic &amp; pessimistic network graphs</li>
+      <li><a href="https://greggelong.github.io/hairFall" target="_blank">hairFall</a> — Minimalist hair falling</li>
+      <li><a href="https://greggelong.github.io/pinkSnakeDry" target="_blank">pinkSnakeDry</a> — Collaboration with RedJade Yuan</li>
+      <li><a href="https://greggelong.github.io/sandimg" target="_blank">sandimg</a> — Pouring salt on a wound (with RedJade Yuan)</li>
+      <li><a href="https://greggelong.github.io/cafaBoat" target="_blank">cafaBoat</a> — Animated watercolor seascape (with Yuan RedJade &amp; David Lane)</li>
+      <li><a href="https://greggelong.github.io/crackAlgo" target="_blank">crackAlgo</a></li>
+      <li><a href="https://greggelong.github.io/duoyun798" target="_blank">duoyun798</a></li>
+      <li><a href="https://greggelong.github.io/genLandChiDay30" target="_blank">genLandChiDay30</a></li>
+      <li><a href="https://greggelong.github.io/randfence" target="_blank">randfence</a></li>
+      <li><a href="https://greggelong.github.io/randomGridBox" target="_blank">randomGridBox</a></li>
+      <li><a href="https://greggelong.github.io/heart3d" target="_blank">heart3d</a></li>
+      <li><a href="https://greggelong.github.io/heart520" target="_blank">heart520</a></li>
+      <li><a href="https://greggelong.github.io/hotel" target="_blank">hotel</a> — Gracie Art Hotel Residency</li>
+      <li><a href="https://greggelong.github.io/wolfMicro" target="_blank">wolfMicro</a> — Low-level substrate of biology &amp; tech (Gracie Hotel)</li>
+      <li><a href="https://greggelong.github.io/theYard/" target="_blank">theYard</a> — The Yard in VR (no glasses needed)</li>
+      <li><a href="https://greggelong.github.io/dancing-lines/" target="_blank">dancing-lines</a> — John Whitney inspired curves</li>
+      <li><a href="https://greggelong.github.io/dynamicMondrian/" target="_blank">dynamicMondrian</a> — Dynamic Mondrian painting</li>
+      <li><a href="https://greggelong.github.io/recursivePuppet/" target="_blank">recursivePuppet</a> — Puppets all the way down</li>
+      <li><a href="https://greggelong.github.io/carpetBomb/" target="_blank">carpetBomb</a> — Fractal crater impacts on the moon</li>
+      <li><a href="https://greggelong.github.io/templeSquare/" target="_blank">templeSquare</a> — Random temple square</li>
+      <li><a href="https://greggelong.github.io/noiseIslands/" target="_blank">noiseIslands</a> — Perlin noise islands</li>
+      <li><a href="https://greggelong.github.io/recedingLandscape/" target="_blank">recedingLandscape</a> — Retro landscape</li>
+      <li><a href="https://greggelong.github.io/amidakuji/amida/" target="_blank">amidakuji</a> — Animated Ghost ladder (Amida Kuji)</li>
+      <li><a href="https://greggelong.github.io/p5-sketches-from-web-editor/arecibo" target="_blank">arecibo</a> — The Arecibo message</li>
+      <li><a href="https://greggelong.github.io/snakeDry/" target="_blank">snakeDry</a> — Animal transformed into an everyday tool</li>
+      <li><a href="https://greggelong.github.io/shower/" target="_blank">shower</a> — The showerhead that announced WW3</li>
+      <li><a href="https://editor.p5js.org/greggelong/present/lGYKtwJyx" target="_blank">Speech about computers</a> — (p5.js editor)</li>
+      <li><a href="https://editor.p5js.org/greggelong/present/Nf6B6yU5v" target="_blank">Paddle and Shuttlecock</a> — (p5.js editor)</li>
+      <li><a href="https://editor.p5js.org/greggelong/present/Dz1N6pBMA" target="_blank">Modular multiplication OOP</a> — (p5.js editor)</li>
+      <li><a href="https://editor.p5js.org/greggelong/present/BEVgnNq6" target="_blank">L-Systems fractal plant generator</a> — (p5.js editor)</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Greg Kreisman · All links hosted on GitHub Pages &amp; p5.js Web Editor · Zero dependencies
+</footer>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const sections = document.querySelectorAll('section.category');
+  const countInfo = document.getElementById('countInfo');
+  let activeFilter = 'all';
+
+  function updateList() {
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    sections.forEach(sec => {
+      const cat = sec.dataset.cat;
+      const catMatch = (activeFilter === 'all' || activeFilter === cat);
+      let secVisible = 0;
+
+      sec.querySelectorAll('li').forEach(li => {
+        const textMatch = li.textContent.toLowerCase().includes(query);
+        if (catMatch && textMatch) {
+          li.classList.remove('hidden');
+          secVisible++;
+          visibleCount++;
+        } else {
+          li.classList.add('hidden');
+        }
+      });
+
+      sec.style.display = secVisible > 0 ? '' : 'none';
+    });
+
+    countInfo.textContent = `${visibleCount} projects`;
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      updateList();
+    });
+  });
+
+  searchInput.addEventListener('input', updateList);
+  updateList();
+</script>
+
+</body>
 </html>
